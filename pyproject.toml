@@ -1,0 +1,41 @@
+[project]
+name = "pygit-checks"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "p2k_ko",email = "sschneid@gmx.ch"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "gitpython (>=3.1.50,<4.0.0)",
+    "typer (>=0.25.1,<0.26.0)",
+    "rich (>=15.0.0,<16.0.0)"
+]
+
+[tool.poetry.dependencies]
+# Optional runtime deps are not forced; jsonschema and lxml are optional extras
+jsonschema = {version = "^4.0", optional = true}
+lxml = {version = "^4.9", optional = true}
+PyYAML = "^6.0"
+
+[tool.poetry]
+name = "pygit_checks"
+packages = [
+  { include = "pygit_checks", from = "src" }
+]
+
+
+[tool.poetry.extras]
+json = ["jsonschema"]
+xml = ["lxml"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project.scripts]
+pygit-checks = "pygit_checks.pygit_checks_app:main"
